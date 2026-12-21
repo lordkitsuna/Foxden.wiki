@@ -47,7 +47,7 @@ Use a password of only letters and digits (`openssl rand -hex 24`). Any other ch
 
 | Variable | What it does |
 |---|---|
-| `RUST_LOG` | How much is logged. The default is `info`. `debug` logs much more. You can set a level per area too: `info,foxden_media=debug` (transcoding and playback), `foxden_library` (scans), `foxden_api` (requests), `foxden_gpu` (the GPU). |
+| `RUST_LOG` | How much is logged. The default is `info`. `debug` logs much more. You can set a level per area too: `info,foxden_api::playback=debug,foxden_media=debug` (playback decisions and transcoding), `foxden_library` (scans), `foxden_api` (requests), `foxden_gpu` (the GPU). |
 | `FOXDEN_SANDBOX=off` | Turns off the Landlock sandboxes. Normally the server can write only to its own folders, and every ffmpeg it starts can read only what it needs. Use this only when a sandbox gets in the way on an unusual system (GPU drivers or fonts in odd places). The log says when the sandboxes are off. |
 | `ANV_DEBUG=video-decode,video-encode` | Intel GPUs (Mesa ANV) only: makes Mesa offer Vulkan Video, which hardware transcoding needs. `IntelVulkanVideo = true` in `transcoding.toml` does the same, so you need only one of the two. AMD and NVIDIA need nothing. |
 | `XDG_DATA_HOME`, `HOME` | Used for the default data folder when `--datadir` is not given. |
