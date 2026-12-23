@@ -110,6 +110,8 @@ Trickplay images are the thumbnails shown while seeking. Foxden makes them from 
 | `CastReceiverApplications` | file only | none | Chromecast receiver apps offered to apps. |
 | `EnableCaseSensitiveItemIds`, `EnableNormalizedItemByNameIds` | file only | `true` | How item ids are made from paths. **Leave them alone:** changing them changes every id, which breaks watched state and links. |
 
+**Wrong passwords** slow down further tries (Jellyfin has no such limit, only the per-user lockout). From one address: after 3 failures, waits of 1, 2, 4 … seconds, up to 60. At one account, from any address: after 10 failures, up to 10 seconds, so its owner can still get in. Failures are forgotten 15 minutes after the last one. Nothing here is configurable.
+
 Not to edit by hand: `IsStartupWizardCompleted` and the `PreviousVersion` keys. They have no effect: `CacheSize`, `EnableMetrics`, `ImageExtractionTimeoutMs`, `ImageSavingConvention`, `SaveMetadataHidden`, `LibraryMetadataRefreshConcurrency`, `PluginRepositories` (Foxden's plugins register themselves), and the Live TV keys.
 
 ## network.toml
@@ -119,7 +121,7 @@ Not to edit by hand: `IsStartupWizardCompleted` and the `PreviousVersion` keys. 
 | Key | Dashboard | Default | What it does |
 |---|---|---|---|
 | `InternalHttpPort` | Local HTTP port number | `8096` | The port Foxden listens on, on every interface, unless `--bind` is given. **Restart.** |
-| `BaseUrl` | Base URL | empty | A path prefix to serve under, e.g. `/foxden`. |
+| `BaseUrl` | Base URL | empty | A path prefix to serve under, e.g. `/foxden`. It matches whole path segments: with `/foxden`, `/foxdenx/…` is not served. |
 | `KnownProxies` | Known proxies | empty | Reverse proxies whose `X-Forwarded-*` headers are trusted. **Needed for a proxy on another machine or in a Docker network.** A proxy on the same machine (Unix socket or loopback) is trusted without it. |
 | `LocalNetworkSubnets` | LAN networks | empty (loopback and private address ranges) | What counts as your local network, for remote access rules and the internet bitrate limit. Entries starting with `!` are excluded. |
 | `LocalNetworkAddresses` | Bind to local network address | empty | Which of the machine's addresses are given to apps. Does **not** change where Foxden listens. |

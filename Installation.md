@@ -200,6 +200,8 @@ FOXDEN_BIND=0.0.0.0:8096
 
 Do not add `PrivateDevices=` (it hides the GPU) or `MemoryDenyWriteExecute=` (GPU drivers need it off).
 
+Foxden creates its own folders with mode 0750 and backups with 0700 (their files 0600): only the `foxden` user, and its group for the folders, can read them.
+
 ```sh
 sudo systemctl daemon-reload
 sudo systemctl enable --now foxden
@@ -260,6 +262,8 @@ server {
 }
 ```
 
+Foxden waits at most 60 seconds for a request's headers, closes keep-alive connections that stay idle that long, and serves at most 1024 connections at once (more wait in the queue). A proxy that keeps connections to Foxden open, as above, needs nothing for this.
+
 If the proxy runs **on another machine or in a Docker network**, it has to reach Foxden over TCP. Bind Foxden where the proxy can reach it, and list the proxy's address under **Known proxies** (Dashboard → Networking; `KnownProxies` in `network.toml`). Otherwise every client appears to come from the proxy. A proxy on the same machine, over the socket or over loopback, is trusted without this.
 
 The full guide covers HTTP/3, compression, system settings and the reasons behind each line: [docs/reverse-proxy.md](https://github.com/lordkitsuna/Foxden/blob/main/docs/reverse-proxy.md).
@@ -319,6 +323,7 @@ There is nothing to turn on. At start, Foxden looks for a GPU with Vulkan Video 
 - **AMD** (Mesa RADV) and **NVIDIA** (proprietary driver): work as they are.
 - **Intel** (Mesa ANV): Mesa offers Vulkan Video only behind a debug switch. Turn on **IntelVulkanVideo** (`IntelVulkanVideo = true` in `transcoding.toml`) and restart. Alternatively, set `ANV_DEBUG=video-decode,video-encode` in the environment file. ANV encodes only on the Arc A-series and older.
 - The service user needs the `render` and `video` groups, and the unit must not have `PrivateDevices=`.
+- While an app plays a GPU transcode, Foxden makes the next segment on a second encoder as the app fetches the current one. Segments come about twice as fast, and each playback uses up to twice the GPU memory. Playbacks that burn in picture subtitles (PGS, VobSub) use one encoder.
 
 What each codec does on each path is listed in [docs/codec-status.md](https://github.com/lordkitsuna/Foxden/blob/main/docs/codec-status.md).
 

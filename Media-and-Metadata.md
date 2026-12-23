@@ -170,7 +170,7 @@ NFO files are XML in the format Kodi defined and Sonarr, Radarr and Lidarr write
 ### Format rules
 
 - **File names are lowercase and exact** for videos: `movie.nfo`, `tvshow.nfo`, `season.nfo`, and `.nfo` after the video's exact name. `Movie.NFO` is not found.
-- **The file must be UTF-8** (with or without a byte order mark). An NFO in another encoding is skipped, with a warning in the log.
+- **Write NFOs in UTF-8** (with or without a byte order mark; UTF-16 with a byte order mark works too). A file in another encoding is still read, as Jellyfin reads it, but characters stored differently there (accented letters in Latin-1, for instance) come out as `�`. NFOs over 4 MiB are not read.
 - **Element names are lowercase**: `<title>`, not `<Title>`.
 - Damaged XML is read as far as possible: a missing end tag or a cut-off file still gives the values before the damage.
 - A movie or series NFO may end with a web address after the XML, or be **only** an address. IMDb (`tt1234567`), TMDB (`themoviedb.org/movie/…`, `/tv/…`) and TheTVDB addresses become ids.
@@ -267,7 +267,7 @@ Movies that share a folder, and home videos, use only images named after their v
 </fanart>
 ```
 
-The `aspect` picks the kind: `poster` (or none) Primary, `banner`, `clearlogo` Logo, `landscape` Thumb, `clearart`, `discart`, `fanart` Backdrop. An NFO image is used only when the folder has no file of that kind. Web addresses are downloaded into Foxden's image cache the first time the image is shown; this is the only time Foxden fetches anything for metadata. A full local path works too; relative paths do not.
+The `aspect` picks the kind: `poster` (or none) Primary, `banner`, `clearlogo` Logo, `landscape` Thumb, `clearart`, `discart`, `fanart` Backdrop. An NFO image is used only when the folder has no file of that kind. Web addresses are downloaded into Foxden's image cache the first time the image is shown; this is the only time Foxden fetches anything for metadata. **Only internet addresses are fetched:** an NFO pointing at a machine on your own network, or at the server itself, gets no image (anyone who can put a file in your library writes these addresses). A download that fails is tried again after ten minutes, and what is not an image is refused. A full local path works too, also as `file://localhost/…`; relative paths do not.
 
 ### When there is no artwork
 

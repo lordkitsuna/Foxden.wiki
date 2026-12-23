@@ -75,6 +75,8 @@ foxden import <JELLYFIN PROGRAM DATA> [options]
 
 ## Restarting from the dashboard
 
+Stopping or restarting first lets running scheduled tasks (a library scan, for instance) stop cleanly, then gives the rest of the background work up to 5 seconds.
+
 **Restart** in the dashboard makes Foxden exit with status 75. Under systemd, `RestartForceExitStatus=75` in the unit starts it again as a fresh process. That matters because folders changed in the dashboard, such as the transcode folder, become writable only at a fresh start. The Arch package's unit already has this line.
 
 ## For developers

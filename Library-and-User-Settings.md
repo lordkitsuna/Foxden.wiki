@@ -48,7 +48,7 @@ New libraries start with the defaults below. Libraries imported from Jellyfin ke
 
 | Setting | Default | What it does |
 |---|---|---|
-| Enable real time monitoring | Off | Watches the folders, so new and changed files appear without waiting for the next scheduled scan (after the delay set in [Server Settings](Server-Settings), 60 seconds by default). |
+| Enable real time monitoring | Off | Watches the folders, so new and changed files appear without waiting for the next scheduled scan (after the delay set in [Server Settings](Server-Settings), 60 seconds by default). Only the libraries whose folders changed are scanned. |
 | Preferred download language | the server's | Only used to group series. Foxden downloads no metadata, so it changes no titles or plots. |
 
 **Movies and Shows**
@@ -128,7 +128,7 @@ New libraries start with the defaults below. Libraries imported from Jellyfin ke
 | Allow this user to manage collections | Off | May create and edit collections. |
 | Allow this user to edit subtitles | Off | May upload, edit and delete subtitles. The edits are stored by Foxden, not in the media folders. |
 | SyncPlay access | Create and join groups | Who may start or join watch-together groups. |
-| Allow media playback | On | Off: items are not playable for this user. |
+| Allow media playback | On | Off: the user can't play anything. The apps hide their play buttons, and Foxden also refuses the user's streams and direct file requests (Jellyfin only hides the buttons). |
 | Allow audio playback that requires transcoding | On | Off: Foxden won't convert audio for this user. |
 | Allow video playback that requires transcoding | On | Off: Foxden won't re-encode video for this user. |
 | Allow video playback that requires conversion without re-encoding | On | Off: no remuxing (changing only the container). |
@@ -137,9 +137,9 @@ New libraries start with the defaults below. Libraries imported from Jellyfin ke
 | Allow remote control of shared devices | On | May control devices that have no signed-in user. |
 | Allow media downloads | On | Off: downloads are refused. |
 | Disable this user | Off | Refuses sign-in. The last enabled user can't be disabled. |
-| Hide this user from login screens | On | Leaves the user off the sign-in page's list. |
+| Hide this user from login screens | On | Leaves the user off the sign-in page's list. Users who are not administrators see neither hidden nor disabled users in user lists. |
 | Failed login tries before user is locked out | empty | After this many wrong passwords the user is disabled (0 means 3; -1 means never). **Foxden:** administrators are never locked out. |
-| Maximum number of simultaneous user sessions | 0 (no limit) | Refuses further sign-ins while the user has this many sessions. |
+| Maximum number of simultaneous user sessions | 0 (no limit) | Refuses further sign-ins while the user has this many sessions. Apart from this, Foxden keeps at most 32 sessions per user: a new one ends the least recently active session that has no open connection. |
 | Allow media deletion from | none | Where the user may delete items. While Foxden runs sandboxed (the default), only collections and playlists can be deleted. Delete media through your \*arr manager. |
 
 *Force transcoding of remote media sources* has no effect (there is no Live TV).
