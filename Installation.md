@@ -323,7 +323,7 @@ There is nothing to turn on. At start, Foxden looks for a GPU with Vulkan Video 
 - **AMD** (Mesa RADV) and **NVIDIA** (proprietary driver): work as they are.
 - **Intel** (Mesa ANV): Mesa offers Vulkan Video only behind a debug switch. Turn on **IntelVulkanVideo** (`IntelVulkanVideo = true` in `transcoding.toml`) and restart. Alternatively, set `ANV_DEBUG=video-decode,video-encode` in the environment file. ANV encodes only on the Arc A-series and older.
 - The service user needs the `render` and `video` groups, and the unit must not have `PrivateDevices=`.
-- While an app plays a GPU transcode, Foxden makes the next segment on a second encoder as the app fetches the current one. Segments come about twice as fast, and each playback uses up to twice the GPU memory. Playbacks that burn in picture subtitles (PGS, VobSub) use one encoder.
+- While only one app is playing a GPU transcode, Foxden makes the next segment on a second encoder as the app fetches the current one: segments come about twice as fast, at twice the GPU memory and two encode sessions. As soon as a second GPU playback starts, each uses one encoder. If the GPU refuses the second encoder (some drivers cap encode sessions), the playback goes on with one. Playbacks that burn in picture subtitles (PGS, VobSub) always use one.
 
 What each codec does on each path is listed in [docs/codec-status.md](https://github.com/lordkitsuna/Foxden/blob/main/docs/codec-status.md).
 
