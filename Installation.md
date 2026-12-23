@@ -336,6 +336,7 @@ Foxden can also make its own backups (Dashboard → Backups).
 |---|---|
 | The service keeps restarting | `journalctl -u foxden`: usually `DATABASE_URL` is wrong or PostgreSQL is not running. `/health` answers `Unhealthy` while the database is unreachable. |
 | Libraries are empty | The `foxden` user cannot read the media folders. Check with `sudo -u foxden ls /path/to/media`. |
+| Deleted files stay in the library | A scan removes nothing while a media folder is empty or a folder below it cannot be read: an unmounted share would otherwise empty the library. The log names the folder (`media folder is empty`, `cannot read folder`). |
 | Titles, posters or seasons are wrong | The layout or NFO files; see [Media and Metadata](Media-and-Metadata). |
 | Every client shows the proxy's address, or remote-access rules misfire | Add the proxy to **Known proxies**. |
 | ffmpeg fails only under Foxden (drivers or fonts in unusual places) | Set `FOXDEN_SANDBOX=off` to rule out the sandbox. The log says when it is off. |
