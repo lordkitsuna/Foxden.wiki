@@ -142,6 +142,8 @@ New libraries start with the defaults below. Libraries imported from Jellyfin ke
 | Maximum number of simultaneous user sessions | 0 (no limit) | Refuses further sign-ins while the user has this many sessions. Apart from this, Foxden keeps at most 32 sessions per user: a new one ends the least recently active session that has no open connection. |
 | Allow media deletion from | none | Where the user may delete items. While Foxden runs sandboxed (the default), only collections and playlists can be deleted. Delete media through your \*arr manager. |
 
+**Sign-in throttle (Foxden).** After failed sign-ins, Foxden makes the address wait: three free tries, then 1, 2, 4 seconds and so on, up to a minute. Each account also slows down after ten failures from anywhere, by up to 10 seconds, but never for devices on your local network or for an address that signed in to that account in the last 30 days, so strangers guessing at an account cannot lock its owner out. User names longer than 1024 bytes are treated as wrong names.
+
 *Force transcoding of remote media sources* has no effect (there is no Live TV).
 
 ### Access

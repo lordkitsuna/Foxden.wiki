@@ -262,7 +262,7 @@ server {
 }
 ```
 
-Foxden waits at most 60 seconds for a request's headers, closes keep-alive connections that stay idle that long, and serves at most 1024 connections at once (more wait in the queue). A proxy that keeps connections to Foxden open, as above, needs nothing for this.
+Foxden waits at most 60 seconds for a request's headers and for each piece of a request body, closes connections (HTTP/1 and HTTP/2) that stay idle that long, and serves at most 1024 connections at once (more wait in the queue). One public address (or IPv6 /64) may hold at most 64 of them; addresses on the local network and the Unix socket have no such limit, so a proxy on the same machine or network carries any number of clients. A proxy on a public address counts as one client: put it on the local network or the socket. A proxy that keeps connections to Foxden open, as above, needs nothing for this.
 
 If the proxy runs **on another machine or in a Docker network**, it has to reach Foxden over TCP. Bind Foxden where the proxy can reach it, and list the proxy's address under **Known proxies** (Dashboard → Networking; `KnownProxies` in `network.toml`). Otherwise every client appears to come from the proxy. A proxy on the same machine, over the socket or over loopback, is trusted without this.
 
@@ -323,7 +323,7 @@ There is nothing to turn on. At start, Foxden looks for a GPU with Vulkan Video 
 - **AMD** (Mesa RADV) and **NVIDIA** (proprietary driver): work as they are.
 - **Intel** (Mesa ANV): Mesa offers Vulkan Video only behind a debug switch. Turn on **IntelVulkanVideo** (`IntelVulkanVideo = true` in `transcoding.toml`) and restart. Alternatively, set `ANV_DEBUG=video-decode,video-encode` in the environment file. ANV encodes only on the Arc A-series and older.
 - The service user needs the `render` and `video` groups, and the unit must not have `PrivateDevices=`.
-- While only one app is playing a GPU transcode, Foxden makes the next segment on a second encoder as the app fetches the current one: segments come about twice as fast, at twice the GPU memory and two encode sessions. As soon as a second GPU playback starts, each uses one encoder. If the GPU refuses the second encoder (some drivers cap encode sessions), the playback goes on with one. Playbacks that burn in picture subtitles (PGS, VobSub) always use one. A playback alone on the GPU also encodes H.264 and AV1 at a slower, slightly better encoder quality setting (about one VMAF point at the same bit rate); with several playbacks, every one uses the default.
+- While only one app is playing a GPU transcode, Foxden makes the next segment on a second encoder as the app fetches the current one: segments come about twice as fast, at twice the GPU memory and two encode sessions. As soon as a second GPU playback starts, each uses one encoder. If the GPU refuses the second encoder (some drivers cap encode sessions), the playback goes on with one. Playbacks that burn in picture subtitles (PGS, VobSub) always use one. A playback alone on the GPU also encodes the segments it makes ahead in H.264 and AV1 at a slower, slightly better encoder quality setting (about one VMAF point at the same bit rate); segments an app is waiting for (the start, after a seek) and playbacks that share the GPU use the default.
 
 What each codec does on each path is listed in [docs/codec-status.md](https://github.com/lordkitsuna/Foxden/blob/main/docs/codec-status.md).
 
