@@ -2,7 +2,7 @@
 
 Foxden is a single program (`foxden`) and a folder holding the web client (`web/`). It keeps its data in PostgreSQL and runs on Linux.
 
-> **Alpha software.** Back up anything you care about, and keep your Jellyfin installation until you are happy with Foxden. The import leaves Jellyfin's files untouched.
+> **Beta software.** Back up anything you care about, and keep your Jellyfin installation until you are happy with Foxden. The import leaves Jellyfin's files untouched.
 
 - [What you need](#what-you-need)
 - [1. Get Foxden](#1-get-foxden)
@@ -36,7 +36,7 @@ There are three ways.
 Each [release](https://github.com/lordkitsuna/Foxden/releases) has an Arch package (`foxden-<version>-x86_64.pkg.tar.zst`):
 
 ```sh
-sudo pacman -U foxden-0.4.0alpha.r0.gd27eca75-1-x86_64.pkg.tar.zst
+sudo pacman -U foxden-0.5.0beta.r0.g3e4be632-1-x86_64.pkg.tar.zst
 ```
 
 It installs:
@@ -56,11 +56,11 @@ To build the package yourself from a checkout: `cd packaging/arch && makepkg`, t
 Each release also has `foxden-<version>-x86_64-linux.tar.gz`, with the server, the web client, the README and the licence. It is built on Arch Linux, so it needs a glibc and libraries as recent as Arch's: libplacebo, shaderc, glslang, SPIRV-Tools, lcms2, libdovi and the Vulkan loader. On an older distribution (Debian stable, for instance), build from source instead.
 
 ```sh
-sha256sum -c foxden-0.4.0-alpha-x86_64-linux.tar.gz.sha256
-tar xf foxden-0.4.0-alpha-x86_64-linux.tar.gz
-sudo install -m 755 foxden-0.4.0-alpha/foxden /usr/local/bin/foxden
+sha256sum -c foxden-0.5.0-beta-x86_64-linux.tar.gz.sha256
+tar xf foxden-0.5.0-beta-x86_64-linux.tar.gz
+sudo install -m 755 foxden-0.5.0-beta/foxden /usr/local/bin/foxden
 sudo mkdir -p /usr/local/share/foxden
-sudo cp -r foxden-0.4.0-alpha/web /usr/local/share/foxden/web
+sudo cp -r foxden-0.5.0-beta/web /usr/local/share/foxden/web
 ```
 
 ### Building from source

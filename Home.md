@@ -6,7 +6,7 @@ Foxden is a rewrite of the [Jellyfin](https://jellyfin.org) media server and its
 - behind a reverse proxy;
 - with PostgreSQL for its data.
 
-> **Status: alpha (0.4).** It runs a real library day to day, but expect rough edges, and keep your Jellyfin installation until you are happy. Importing one leaves it untouched.
+> **Status: beta (0.5).** It runs real libraries day to day and its features are in place; expect some rough edges still, and keep your Jellyfin installation until you are happy. Importing one leaves it untouched.
 
 ## Pages
 
