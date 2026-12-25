@@ -245,5 +245,6 @@ These are read each time they are needed, so dashboard changes apply right away.
 | `library.toml` | `DiscFolders` | Libraries → Display → Albums | `true` | Numbers album discs by their `Disc 1`/`CD 1` folders when the tags don't tell the discs apart. |
 | `syncplay.toml` | `WaitForEveryone` | none | `false` | On: a SyncPlay group pauses while a member buffers or joins (Jellyfin's way). Off: the group plays on, and that member catches up alone. |
 | `rustpiped.toml` | `Address` | Subscriptions | empty | The rustpiped instance users link their accounts to for YouTube and Twitch subscriptions. |
+| `denkeeper.toml` | `Address`, `ApiKey` | Denkeeper | empty | The Denkeeper instance the player asks about missing episodes, and its limited API key. The dashboard never shows the key again: leave it empty there to keep it. The file holds the key in plain text, so keep it readable by the server's user only. |
 
 Jellyfin's `metadata.toml`, `xbmcmetadata.toml`, `subtitles.toml`, `livetv.toml` and `database.toml` are kept for Jellyfin apps. Foxden doesn't use them.

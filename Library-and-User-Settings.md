@@ -260,6 +260,7 @@ Paste a [rustpiped](https://github.com/lordkitsuna/Foxden/blob/main/docs/decisio
 | Sign-in providers (**Foxden**) | LDAP directories and OpenID Connect providers, with groups for access and for administrators. See [docs/sign-in.md](https://github.com/lordkitsuna/Foxden/blob/main/docs/sign-in.md). |
 | Plugins | Plugins are separate programs that register themselves with an API key; nothing is installed from here. See each one's info, change its settings, turn it on or off, or remove it. |
 | Backups | Make a backup (always the database; optionally metadata and subtitles) or restore one at the next start. Foxden's own format: Jellyfin backups can't be restored here (use `foxden import`). |
+| Denkeeper (**Foxden**) | The address of a [Denkeeper](https://github.com/lordkitsuna/Denkeeper) instance and a limited API key made in Denkeeper (Settings → General). When the next episode skips a number, the player asks Denkeeper what the gap is: missing, not scanned yet or not wanted stops autoplay and says so; not aired yet plays on. Administrators get a "Search for it" button on the Up next card. Leave the address empty to turn it off. See [ADR 0081](https://github.com/lordkitsuna/Foxden/blob/main/docs/decisions/0081-denkeeper-connection.md). |
 | Storage (**Foxden**) | Where trickplay (seek-preview) images are kept. Applies after a restart; existing images are moved. |
 | Branding | Login disclaimer, custom CSS, splash screen. |
 
