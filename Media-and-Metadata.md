@@ -22,7 +22,7 @@ Foxden expects a library that an \*arr manager keeps (Sonarr for shows, Radarr f
 
 - **An NFO always beats a file name.** Names are only a fallback for files without an NFO. Matching a title to the right movie or show is the \*arr manager's job; Foxden has no "Identify" and no online metadata providers.
 - **Your media folders are read-only to Foxden.** It never writes, renames or deletes anything in them. Artwork you upload, subtitles you download and fields you edit are all kept in Foxden's own folders and database (section 12). To delete media, delete it in the \*arr manager; Foxden then drops the item.
-- **One file is one item.** Foxden doesn't group several versions of a movie (1080p and 4K side by side) or multi-part files (`cd1`, `part2`) into one title. Each video file is its own item.
+- **One title, one main file.** A movie or episode can have other versions beside its main file (a 4K copy, a dub), named as Denkeeper names them (section 3, "Versions"). Multi-part files (`cd1`, `part2`) are not joined: each is its own item.
 
 > **Setting up the \*arr side.** In Sonarr and Radarr, turn on the *Kodi (XBMC) / Emby* metadata writer (Settings → Metadata) with metadata and images. In Lidarr, make sure your files are tagged (album, album artist, track and disc numbers). Lidarr's Kodi metadata writer adds `artist.nfo`, `album.nfo` and artwork, which Foxden also reads.
 
@@ -68,7 +68,7 @@ Movies/
 
 ### A movie's own folder
 
-A folder is a movie's own folder when it holds **exactly one** movie video and no subfolders other than extras folders (section 8) and the folders Foxden skips anyway (section 11). In its own folder, a movie:
+A folder is a movie's own folder when it holds **exactly one** movie video (its other versions aside) and no subfolders other than extras folders (section 8) and the folders Foxden skips anyway (section 11). In its own folder, a movie:
 
 - takes its title and year from the **folder name** when there is no NFO;
 - reads `movie.nfo` first, then `<video name>.nfo`;
@@ -80,6 +80,29 @@ A folder is a movie's own folder when it holds **exactly one** movie video and n
 ### Videos that share a folder
 
 Videos placed directly in the library folder, or several in one folder, are each a movie titled from the **file name**. Each one reads only `<video name>.nfo` and artwork named after it (`<video name>-poster.jpg`, `<video name>-fanart.jpg`). This works, but a folder per movie is easier to keep tidy.
+
+### Versions
+
+A movie or an episode can have other versions: a 2160p copy beside a 1080p one, a dub beside the original. Name a version's file as the main file with ` - ` and the version's name at the end, in the same folder. [Denkeeper](https://github.com/lordkitsuna/Denkeeper) names its extra versions this way:
+
+```
+Heat (1995)/
+├── Heat (1995).mkv
+├── Heat (1995) - 2160p.mkv
+├── Heat (1995) - 2160p.en.srt
+└── movie.nfo
+Show (2020)/Season 01/
+├── Show - S01E01 - Pilot.mkv
+├── Show - S01E01 - Pilot.nfo
+└── Show - S01E01 - Pilot - Dub.mkv
+```
+
+- The movie or episode is one item. Its NFO, artwork and extras are the main file's; a version needs none.
+- Every client lists the versions as the item's media sources, main file first; the web client shows them above the player, and posters show how many there are.
+- A version's subtitles are named after the version's file (`Heat (1995) - 2160p.en.srt`).
+- A version whose main file is missing is shown as the movie or episode itself.
+- A name ending in a year is not a version of a name without one: `Mission Impossible - Fallout (2018).mkv` beside `Mission Impossible.mkv` stays a movie of its own.
+- Resume points and played state are shared by all versions.
 
 ### Names without an NFO
 
@@ -451,7 +474,7 @@ None of these touch your media folders:
 
 ### Movies
 
-- One folder per movie, `Title (Year)`, holding exactly one movie file.
+- One folder per movie, `Title (Year)`, holding one movie file (and any other versions, named `<movie file name> - <version>`).
 - `movie.nfo` or `<video name>.nfo`, lowercase, UTF-8.
 - `poster.jpg` and `fanart.jpg` (plus `clearlogo.png`, `banner.jpg`, `landscape.jpg` if you have them).
 - Trailers as `trailer.mkv` or in `Trailers/`; bonus material in the extras folders of section 8.
@@ -483,7 +506,7 @@ None of these touch your media folders:
 | A movie or show has a title made from its file name | No NFO was found. Turn on the Kodi metadata writer in Sonarr or Radarr and refresh the series or movie there. |
 | One artist shows up twice | The folder name and the artist tag differ (case, punctuation). Make them identical. |
 | An album shows the wrong name | The album tag of the tracks overrides the folder and the NFO. Fix the tags, or lock the name in Foxden. |
-| Two versions of a movie are two items | Foxden keeps one file per title on purpose; keep the version you want in the library. |
+| Two versions of a movie are two items | The second file's name is not the first's with ` - <version>` at the end, or it is in another folder (section 3, "Versions"). |
 | Subtitles in a `Subs/` folder are missing | Only the video's own folder is searched. Move them next to the video. |
 
 Foxden speaks Jellyfin 10.11's API and reads the Kodi NFO format that Sonarr, Radarr and Lidarr write. Where this guide and the server disagree, the server is right, and the guide is out of date: tell us.

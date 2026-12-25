@@ -28,7 +28,7 @@ Foxden is a rewrite of the [Jellyfin](https://jellyfin.org) media server and its
 - **Left out on purpose:**
   - Live TV and DVR;
   - books and photos;
-  - several versions or multi-part files of one title;
+  - multi-part files of one title;
   - Jellyfin's .NET plugins (Foxden's plugins are separate programs);
   - HTTPS inside the server.
 
