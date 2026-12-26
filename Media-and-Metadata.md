@@ -264,7 +264,7 @@ Put images in the item's folder under the names below. A file in the folder alwa
 | **Clear art** | `clearart` |
 | **Disc** | `disc`, `cdart`, `discart` (movies) |
 
-- **Formats:** `.png`, `.jpg`, `.jpeg`, `.webp`, `.tbn`, `.gif`, `.svg`. When one name exists in several formats, they are preferred in that order. Names may be in any case; keep the extension lowercase.
+- **Formats:** `.png`, `.jpg`, `.jpeg`, `.webp`, `.tbn`, `.gif`, `.svg`. When one name exists in several formats, they are preferred in that order. An `.svg` is sent as a plain download, never as an image (an SVG can hold scripts), so browsers do not show it: prefer one of the others. Names may be in any case; keep the extension lowercase.
 - A numbered series (`fanart-1`, `fanart-2` …) may skip a number or two, but stops after three missing in a row.
 - Empty (0-byte) image files are skipped.
 

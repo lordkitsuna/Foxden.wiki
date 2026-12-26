@@ -156,7 +156,7 @@ Foxden transcodes on the GPU through Vulkan Video when it finds a usable GPU, an
 | `DeinterlaceMethod`, `DeinterlaceDoubleRate` | Deinterlacing method / Double the frame rate | `yadif`, `false` | Deinterlacing *(ffmpeg)*. |
 | `MaxMuxingQueueSize` | Max muxing queue size | `2048` | *(ffmpeg)* |
 | `FallbackFontPath`, `EnableFallbackFont` | Fallback font folder path / Enable fallback fonts | empty, `false` | Fonts offered to apps for drawing subtitles. |
-| `TranscodingTempPath` | file only | `<cachedir>/transcodes` | The transcode folder. **Restart**: the sandbox makes it writable only at a fresh start. Every file in it is deleted at each start, so it must be a folder of its own: Foxden refuses one that overlaps a library folder or holds its own data, config, cache or log folders, and never empties such a folder. |
+| `TranscodingTempPath` | file only | `<cachedir>/transcodes` | The transcode folder. **Restart**: the sandbox makes it writable only at a fresh start. Every file in it is deleted at each start, so it must be a folder of its own: Foxden refuses one that overlaps a library folder or holds its own data, config, cache or log folders: it never empties such a folder and transcodes into `<cachedir>/transcodes` instead until the setting names a folder of its own. |
 | `EncoderAppPath` | file only | empty | The ffmpeg to use when `--ffmpeg` / `JELLYFIN_FFMPEG` is not given. Read at start only. |
 
 `EnableTonemapping` (always on), `EnableSubtitleExtraction` (embedded text subtitles are always extracted after scans), and all of Jellyfin's hardware acceleration keys (`HardwareAccelerationType`, `VaapiDevice`, `QsvDevice`, `HardwareDecodingCodecs`, the `EnableDecodingColorDepth…`, `…Nvdec…`, `…Vpp…` and `…LowPower…` keys) have no effect.
